@@ -1,0 +1,127 @@
+!19|0|2|Полный экран и отключение записи|Отключает игровой режим, захват и ряд функций Game Bar. Также меняет параметры полноэкранного режима. Настройка Game DVR затрагивает весь ПК. Эксклюзивный режим не гарантирован.|Exclusive_Fullscreen.reg|14|Отключает игровой режим, захват экрана и часть функций Game Bar. Меняет вывод в полноэкранном режиме.
+U\Software\Microsoft\GameBar|ShowStartupPanel|D|00000000
+U\Software\Microsoft\GameBar|GamePanelStartupTipIndex|D|00000003
+U\Software\Microsoft\GameBar|AllowAutoGameMode|D|00000000
+U\Software\Microsoft\GameBar|AutoGameModeEnabled|D|00000000
+U\Software\Microsoft\GameBar|UseNexusForGameBarEnabled|D|00000000
+U\System\GameConfigStore|GameDVR_Enabled|D|00000000
+U\System\GameConfigStore|GameDVR_FSEBehaviorMode|D|00000002
+U\System\GameConfigStore|GameDVR_FSEBehavior|D|00000002
+U\System\GameConfigStore|GameDVR_HonorUserFSEBehaviorMode|D|00000001
+U\System\GameConfigStore|GameDVR_DXGIHonorFSEWindowsCompatible|D|00000001
+U\System\GameConfigStore|GameDVR_EFSEFeatureFlags|D|00000000
+U\System\GameConfigStore|GameDVR_DSEBehavior|D|00000002
+M\SOFTWARE\Policies\Microsoft\Windows\GameDVR|AllowGameDVR|D|00000000
+U\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR|AppCaptureEnabled|D|00000000
+!6|0|1|Полноэкранные оптимизации|Меняет шесть параметров полноэкранного вывода в GameConfigStore и отключает Game DVR для пользователя. Совпадает с частью расширенного профиля. Возможны изменения в работе оверлеев.|Отключить оптимизацию во весь экран.reg|7|Меняет режим вывода и отключает Game DVR только в текущем профиле. Может повлиять на оверлеи.
+U\System\GameConfigStore|GameDVR_Enabled|D|00000000
+U\System\GameConfigStore|GameDVR_FSEBehaviorMode|D|00000002
+U\System\GameConfigStore|GameDVR_FSEBehavior|D|00000002
+U\System\GameConfigStore|GameDVR_HonorUserFSEBehaviorMode|D|00000001
+U\System\GameConfigStore|GameDVR_DXGIHonorFSEWindowsCompatible|D|00000001
+U\System\GameConfigStore|GameDVR_EFSEFeatureFlags|D|00000000
+U\System\GameConfigStore|GameDVR_DSEBehavior|D|00000002
+!8|0|1|Вертикальная синхронизация Direct3D|Задаёт FlipNoVsync в двух ветках Direct3D для 32- и 64-разрядного ПО. Драйвер или игра могут проигнорировать запрос. Если синхронизация отключится, возможны разрывы изображения.|Отключить VSync.reg|2|Задаёт FlipNoVsync для 32- и 64-разрядного ПО. Возможны разрывы изображения.
+M\SOFTWARE\Microsoft\Direct3D|FlipNoVsync|D|00000001
+M\SOFTWARE\WOW6432Node\Microsoft\Direct3D|FlipNoVsync|D|00000001
+!20|0|1|Приоритет игр в MMCSS|Выбирает категорию High и приоритет 6 для Games. Для High Windows трактует его как 2. По документации Microsoft поля GPU Priority и SFIO Priority не используются. Затрагивает только программы, работающие с MMCSS.|Game Optimizations.reg|4|Выбирает категорию High для игровых потоков MMCSS. Поддержка зависит от конкретной игры.
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games|GPU Priority|D|00000008
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games|Priority|D|00000006
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games|Scheduling Category|S|High
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games|SFIO Priority|S|High
+!28|0|2|Задержка кадра в SystemProfile|Задаёт четыре значения для задержки кадра, простоя, привязки и фоновой обработки. Для этих значений в данной ветке нет подтверждённого эффекта. Это не настройка лимита кадров игры.|SystemProfile Low Latency.reg|4|Задаёт четыре флага профиля мультимедиа. Влияние на задержку кадра не подтверждено.
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|MaxFrameLatency|D|00000001
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|IdleDisableOverride|D|00000001
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|Affinity Policy|D|00000002
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|Background Processing Priority|D|00000000
+!29|0|1|Таймеры SystemProfile|Добавляет три флага таймеров со значением 1. Такие имена не гарантируют включения HPET или изменения разрешения таймера. Windows может их игнорировать.|SystemProfile Timer.reg|3|Добавляет три флага таймеров. Их влияние на точность таймера Windows не подтверждено.
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|HighPrecisionTimer|D|00000001
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|HighResolutionEventTimer|D|00000001
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|LatencyTimer|D|00000001
+!0|1|1|Планировщик CPU · 0x26|Задаёт Win32PrioritySeparation в 0x26. Настройка затрагивает распределение времени процессора между задачами. Файлы +fps и 26 Normal идентичны по действию. Рост FPS не гарантирован.|+fps.reg • Win32PrioritySeparation - 26 Normal.reg|1|Меняет распределение процессорного времени. Объединены две копии одного параметра.
+M\SYSTEM\CurrentControlSet\Control\PriorityControl|Win32PrioritySeparation|D|00000026
+!32|1|2|Планировщик CPU · 0x28|Меняет то же значение планировщика на 0x28. Затрагивает все приложения. Определение Best FPS из имени файла не подтверждено измерениями.|Win32PrioritySeparation - 28 Best FPS.reg|1|Задаёт вариант 0x28 для всех приложений. Увеличение частоты кадров не подтверждено.
+M\SYSTEM\CurrentControlSet\Control\PriorityControl|Win32PrioritySeparation|D|00000028
+!33|1|2|Планировщик CPU · нестандартный|Задаёт Win32PrioritySeparation в 0xFFFF3F91. У значения есть нестандартные старшие биты. Эффект не подтверждён, возможны проблемы с отзывчивостью. Не рекомендуется.|Win32PrioritySeparation - Best Latency.reg|1|Задаёт нестандартную маску 0xFFFF3F91. Возможны проблемы с отзывчивостью приложений.
+M\SYSTEM\CurrentControlSet\Control\PriorityControl|Win32PrioritySeparation|D|ffff3f91
+!9|1|2|Повышение приоритета задач|Записывает BoostPriority в ветку Executive со значением 1. Реакция современных версий Windows на запись не подтверждена. Не назначает высокий приоритет процессу игры.|BoоstPriority.reg|1|Добавляет BoostPriority в раздел ядра. Это не назначает высокий приоритет выбранной игре.
+M\SYSTEM\CurrentControlSet\Control\Session Manager\Executive|BoostPriority|D|00000001
+!18|1|1|Распределение таймеров|Задаёт DistributeTimers в параметрах ядра. Это не устанавливает интервал таймера. На конкретной версии Windows запись может не влиять на работу ядра.|Distribute Timers.reg|1|Записывает флаг DistributeTimers. Интервал таймера не задаётся этим значением.
+M\SYSTEM\CurrentControlSet\Control\Session Manager\kernel|DistributeTimers|D|00000001
+!11|1|1|Ресурсы мультимедиа и сети|Меняет NetworkThrottlingIndex и SystemResponsiveness в профиле MMCSS. Microsoft указывает, что значение 0 для SystemResponsiveness приводится к 20. Это не освобождает все ресурсы процессора для игры.|CPU Optimization.reg|2|Меняет параметры сети и резерв процессорного времени в мультимедийном профиле.
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|NetworkThrottlingIndex|D|ffffffff
+M\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile|SystemResponsiveness|D|00000000
+!1|2|1|Ограничение мощности фоновых задач|Отключает Power Throttling для всего ПК. Фоновые процессы могут потреблять больше энергии. Два файла задают один и тот же параметр, поэтому объединены.|1 Power Throttling.reg • Disable Power Throttling.reg|1|Отключает Power Throttling. Фоновые задачи могут потреблять больше энергии.
+M\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling|PowerThrottlingOff|D|00000001
+!26|2|2|Питание USB 3 и процессора|Меняет значения по умолчанию для USB 3 Link Power Management и Allow Throttle States в двух схемах. Также отключает Power Throttling. Текущая схема может не измениться. Возможен рост энергопотребления.|Power Optimization.reg|7|Меняет настройки по умолчанию двух схем питания и отключает ограничение фоновых задач.
+M\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\2a737441-1930-4402-8d77-b2bebba308a3\d4e98f31-5ffe-4ce1-be31-1b38b384c009\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e|ACSettingIndex|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\2a737441-1930-4402-8d77-b2bebba308a3\d4e98f31-5ffe-4ce1-be31-1b38b384c009\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e|DCSettingIndex|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\2a737441-1930-4402-8d77-b2bebba308a3\d4e98f31-5ffe-4ce1-be31-1b38b384c009\DefaultPowerSchemeValues\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c|ACSettingIndex|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e|ACSettingIndex|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e|DCSettingIndex|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\DefaultPowerSchemeValues\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c|ACSettingIndex|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling|PowerThrottlingOff|D|00000001
+!3|2|2|Обработка событий питания|Задаёт EventProcessorEnabled в ветке питания равным нулю. Поддержка этого значения не подтверждена. Файл не отключает журнал событий Windows.|4 Disable Event Processor.reg|1|Задаёт EventProcessorEnabled в настройках питания. Действие флага не подтверждено.
+M\SYSTEM\CurrentControlSet\Control\Power|EventProcessorEnabled|D|00000000
+!5|2|2|Отключение гибернации|Записывает ноль в HibernateEnabled. Может повлиять на гибернацию и быстрый запуск. Запись сама по себе не гарантирует удаление файла гибернации.|Отключить гибернация.reg|1|Меняет HibernateEnabled. Может повлиять на гибернацию и быстрый запуск системы.
+M\SYSTEM\CurrentControlSet\Control\Power|HibernateEnabled|D|00000000
+!2|2|1|Импорт схем питания POW|Добавляет для текущего пользователя команду импорта .pow в Проводнике и значок схемы. Для безопасности используется полный путь к системному powercfg. Схема не импортируется при включении настройки.|2 Открывать pow файлы.reg|4|Добавляет значок и команду импорта файлов .pow в Проводник для текущего пользователя.
+U\Software\Classes\.pow||S|Power Plan
+U\Software\Classes\.pow|FriendlyTypeName|S|Power Plan
+U\Software\Classes\.pow\DefaultIcon||E|%SystemRoot%\System32\powercfg.cpl,-202
+U\Software\Classes\.pow\shell\Import\command||S|"$SYSTEM\powercfg.exe" /import "%1"
+!23|3|2|Очередь и порты клавиатуры|Устанавливает очередь клавиатуры в 10 событий, число портов в 3 и приоритет потока в 31. Меняет ещё три параметра драйвера. Возможны пропуски нажатий и проблемы с подключением. Не рекомендуется.|KeyboardDataQueueSize.reg|6|Меняет параметры драйвера клавиатуры и уменьшает очередь до 10 событий. Возможны потери ввода.
+M\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters|ConnectMultiplePorts|D|00000000
+M\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters|KeyboardDataQueueSize|D|0000000a
+M\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters|KeyboardDeviceBaseName|S|KeyboardClass
+M\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters|MaximumPortsServiced|D|00000003
+M\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters|SendOutputToAllPorts|D|00000001
+M\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters|ThreadPriority|D|0000001f
+!30|3|1|Специальные возможности клавиатуры|Меняет флаги звука клавиш блокировки, фильтрацию, задержку и повтор ввода. Запись StickyKeys сделана в корневой ветке Accessibility, поэтому она может не сработать. Проверьте, нужны ли вам эти функции.|ToggleKeys.reg|6|Изменяет фильтрацию ввода, параметры повтора и звуки клавиш блокировки.
+U\Control Panel\Accessibility|StickyKeys|S|506
+U\Control Panel\Accessibility\ToggleKeys|Flags|S|58
+U\Control Panel\Accessibility\Keyboard Response|DelayBeforeAcceptance|S|0
+U\Control Panel\Accessibility\Keyboard Response|AutoRepeatRate|S|0
+U\Control Panel\Accessibility\Keyboard Response|AutoRepeatDelay|S|0
+U\Control Panel\Accessibility\Keyboard Response|Flags|S|122
+!10|3|1|Аппаратные кнопки|Задаёт HardwareButtonsAsVKeys равным нулю. На поддерживаемых устройствах может измениться обработка аппаратных кнопок. Обычные клавиши мыши этим файлом не переназначаются.|Buttons.reg|1|Меняет обработку аппаратных кнопок на поддерживаемых устройствах Windows.
+M\SYSTEM\Input\Buttons|HardwareButtonsAsVKeys|D|00000000
+!13|3|2|Меню и завершение приложений|Убирает задержку меню и сокращает ожидание зависших программ. Включает автоматическое завершение задач при выходе. Можно потерять несохранённые документы.|Desktop tweaks.reg|5|Убирает задержку меню и сокращает ожидание при выходе. Есть риск потери несохранённых данных.
+U\Control Panel\Desktop|AutoEndTasks|S|1
+U\Control Panel\Desktop|HungAppTimeout|S|1000
+U\Control Panel\Desktop|WaitToKillAppTimeout|S|2000
+U\Control Panel\Desktop|LowLevelHooksTimeout|S|1000
+U\Control Panel\Desktop|MenuShowDelay|S|0
+!21|3|1|Фоновые приложения|Устанавливает GlobalUserDisabled для текущего профиля. У поддерживаемых приложений могут задерживаться уведомления и синхронизация. Не завершает все настольные процессы.|Global User Disabled.reg|1|Ограничивает фоновую работу приложений. Уведомления и синхронизация могут задерживаться.
+U\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications|GlobalUserDisabled|D|00000001
+!4|4|1|Выгрузка кода ядра|Задаёт DisablePagingExecutive равным 1. Может увеличить объём кода ядра и драйверов, остающегося в оперативной памяти. Файл подкачки не отключается.|Драйвера и ядро загрузка в озу.reg|1|Ограничивает выгрузку части кода ядра и драйверов. Может увеличить расход ОЗУ.
+M\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management|DisablePagingExecutive|D|00000001
+!25|4|2|Память и кэш Windows|В исходном файле есть параметры отключения защит памяти. Полная запись недоступна. Можно восстановить сохранённые значения предыдущей версии.|Memory Management Optimizations.reg|22|В исходном файле есть параметры отключения защит памяти.
+M\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management|DisablePagingExecutive|D|00000001
+M\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management|LargeSystemCache|D|00000000
+M\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters|EnablePrefetcher|D|00000000
+!27|4|2|Очередь диска SATA|Задаёт QueueDepth равным 50 для storahci. Это не параметр мыши или видеокарты. Не относится к NVMe. Драйвер и контроллер могут не поддерживать значение.|QueueDepth.reg|1|Задаёт глубину очереди 50 для storahci. Это не настройка NVMe или видеокарты.
+M\SYSTEM\CurrentControlSet\Services\storahci\Parameters\Device|QueueDepth|D|00000032
+!12|4|2|Сетевые папки SMB|Меняет параметры службы файлового сервера, включая автотаймаут, блокировки файлов, размер стека и повторы при совместном доступе. Может нарушить работу с общими файлами. Не сокращает задержку мыши.|Decrease Delay.reg|6|Меняет таймауты и блокировки общих файлов. Не управляет задержкой мыши или ping в игре.
+M\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters|autodisconnect|D|ffffffff
+M\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters|Size|D|00000003
+M\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters|EnableOplocks|D|00000000
+M\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters|IRPStackSize|D|00000020
+M\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters|SharingViolationDelay|D|00000000
+M\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters|SharingViolationRetries|D|00000000
+!24|4|2|Лимит процессов LSA|Запись MaxProcessCount адресована Local Security Authority, а не планировщику игр. Подтверждённой пользы для игр нет. Параметр может быть проигнорирован.|MaxProcessCount.reg|1|Запись относится к службе безопасности Windows. Связь с производительностью игр не подтверждена.
+M\SYSTEM\CurrentControlSet\Control\Lsa|MaxProcessCount|D|000041ff
+!7|4|2|Контроль учётных записей|Файл снижает защиту административных операций, изменяет запросы разрешений и службу виртуализации файлов. Это не игровой параметр. GhostInput его не применяет.|Отключить UAC.reg|8|Снижает защиту административных действий. К производительности игр не относится.
+!22|5|2|Обработка DPC в драйвере NVIDIA|Устанавливает RmGpsPsEnablePerCpuCoreDpc в пяти разделах графического стека. Эффект для конкретного драйвера не документирован. Реального перераспределения нагрузки может не быть.|GPU Tweaks.reg|5|Добавляет флаг DPC в пять разделов графического стека. Поддержка драйвером не подтверждена.
+M\SYSTEM\CurrentControlSet\Control\GraphicsDrivers|RmGpsPsEnablePerCpuCoreDpc|D|00000001
+M\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power|RmGpsPsEnablePerCpuCoreDpc|D|00000001
+M\SYSTEM\CurrentControlSet\Services\nvlddmkm|RmGpsPsEnablePerCpuCoreDpc|D|00000001
+M\SYSTEM\CurrentControlSet\Services\nvlddmkm\NVAPI|RmGpsPsEnablePerCpuCoreDpc|D|00000001
+M\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak|RmGpsPsEnablePerCpuCoreDpc|D|00000001
+!15|5|2|Контроль ошибок видеопамяти|Файл нацелен на изменение обработки аппаратных ошибок и проверок ECC адаптера 0000. Отключение проверок может скрыть неисправность и повредить данные. Эффект недокументирован. Проверки могут перестать работать.|DISABLE-ECC-AND-ERROR-DETECTION.reg|6|Файл нацелен на проверки ECC и обработку аппаратных ошибок. Может скрыть неисправность.
+M\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000|RMAERRForceDisable|D|00000001
+M\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000|RMNoECCFuseCheck|D|00000001
+M\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000|RMDisableRCOnDBE|D|00000001
+M\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000|RM1441072|D|00000001
+M\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000|RMAERRHandling|D|00000000
+M\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000|RMChkSuppl200405980Driv|D|13deed31
